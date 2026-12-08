@@ -1,0 +1,43 @@
+<svg class="pattern" aria-hidden="true">
+        <defs>
+            <g id="pattern-cross" transform="translate(0 -60)">
+                <path d="M35.0029 69.998L25.001 80L35.0029 89.998L30.002 94.999L20 85.001L10.002 94.999L5.00098 89.998L14.999 80L5.00098 69.998L10.002 64.9971L20 74.999L30.002 64.9971L35.0029 69.998Z" class="pt-mid"/>
+                <path d="M30.002 100V94.999L35.0029 89.998H40L30.002 100Z" class="pt-light"/>
+                <path d="M30.002 100L20 89.998V85.001L30.002 94.999V100Z" class="pt-light"/>
+                <path d="M35.0029 89.998H40L30.002 80H25.001L35.0029 89.998Z" class="pt-dark"/>
+                <path d="M25.001 80H30.002L40 69.998H35.0029L25.001 80Z" class="pt-light"/>
+                <path d="M35.0029 69.998H40L30.002 60V64.9971L35.0029 69.998Z" class="pt-dark"/>
+                <path d="M20 74.999L30.002 64.9971V60L20 69.998V74.999Z" class="pt-dark"/>
+                <path d="M20 74.999L10.002 64.9971V60L20 69.998V74.999Z" class="pt-dark"/>
+                <path d="M5.00098 69.998L10.002 64.9971V60L0 69.998H5.00098Z" class="pt-dark"/>
+                <path d="M0 69.998H5.00098L14.999 80H10.002L0 69.998Z" class="pt-light"/>
+                <path d="M10.002 80H14.999L5.00098 89.998H0L10.002 80Z" class="pt-dark"/>
+                <path d="M0 89.998H5.00098L10.002 94.999V100L0 89.998Z" class="pt-light"/>
+                <path d="M10.002 100L20 89.998V85.001L10.002 94.999V100Z" class="pt-light"/>
+            </g>
+            <filter id="pattern-shadow" x="-20" y="-20" width="140" height="110" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+                <feOffset in="SourceAlpha" dx="4" dy="2"/>
+                <feGaussianBlur stdDeviation="2" result="blur"/>
+                <feComposite in="blur" in2="SourceAlpha" operator="out" result="shadow"/>
+                <feFlood class="pt-shadow" result="color"/>
+                <feComposite in="color" in2="shadow" operator="in" result="tinted"/>
+                <feMerge>
+                    <feMergeNode in="tinted"/>
+                    <feMergeNode in="SourceGraphic"/>
+                </feMerge>
+            </filter>
+            <pattern id="pattern-tile" width="100" height="70" patternUnits="userSpaceOnUse">
+                <g filter="url(#pattern-shadow)">
+                <use href="#pattern-cross" x="0" y="0"/>
+                <use href="#pattern-cross" x="0" y="70"/>
+                <use href="#pattern-cross" x="100" y="0"/>
+                <use href="#pattern-cross" x="100" y="70"/>
+                <use href="#pattern-cross" x="-50" y="-35"/>
+                <use href="#pattern-cross" x="-50" y="35"/>
+                <use href="#pattern-cross" x="50" y="-35"/>
+                <use href="#pattern-cross" x="50" y="35"/>
+                </g>
+            </pattern>
+        </defs>
+        <rect width="100%" height="100%" fill="url(#pattern-tile)"/>
+    </svg>

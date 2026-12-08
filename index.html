@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Wishy</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="scripts/include.js" defer></script>
+    <script src="scripts/theme.js" defer></script>
+</head>
+
+<body>
+    <div id="pattern"></div>
+    <div id="header"></div>
+    <main>
+        <section class="container">
+            <h1>Будьте<br>услышаны.<br><span class="accent">Wishy.</span></h1>
+            <p class="description">Заведите личный список желаний:<br>он поможет не забывать о своих целях<br>и подскажет близким, чем вас порадовать.</p>
+            <a href="pages/login.html" class="button">
+                Зарегистрироваться
+                <svg width="13" height="13" viewBox="0 0 13 13" fill="none" aria-hidden="true">
+                    <path d="M0.353546 12.5L12.3535 0.5" stroke="currentColor"/>
+                    <path d="M5.80811 0.5H12.3536V7.04545" stroke="currentColor"/>
+                </svg>
+            </a>
+        </section>
+        <div class="ribbon" aria-hidden="true"></div>
+        <div class="container bow-wrap">
+            <svg class="bow" width="320" height="277" viewBox="0 0 320 277" aria-hidden="true">
+                <path d="M180 80.0268L160 79.9727L194.73 277L234.122 270.052L180 80.0268Z" fill="url(#bow-gradient-1)"/>
+                <path d="M140 80.0268L160.122 79.9727L125.392 277L86 270.052L140 80.0268Z" fill="url(#bow-gradient-2)"/>
+                <path d="M300 0L180 40V80L300 120L320 60L300 0Z" fill="url(#bow-gradient-3)"/>
+                <path d="M300 120.04L180 80.0267L297 90.0301L300 120.04Z" style="fill: var(--accent-dark)"/>
+                <rect x="139.997" y="40.0167" width="40.0067" height="40.0067" style="fill: var(--accent)"/>
+                <path d="M20 0L140 40V80L20 120L0 60L20 0Z" fill="url(#bow-gradient-4)"/>
+                <path d="M20 120.04L140 80.0267L23 90.0301L20 120.04Z" style="fill: var(--accent-dark)"/>
+                <defs>
+                    <linearGradient id="bow-gradient-1" x1="204.578" y1="275.263" x2="169.826" y2="78.2396" gradientUnits="userSpaceOnUse">
+                        <stop style="stop-color: var(--accent)"/>
+                        <stop offset="1" style="stop-color: var(--accent-dark)"/>
+                    </linearGradient>
+                    <linearGradient id="bow-gradient-2" x1="115.544" y1="275.263" x2="150.296" y2="78.2396" gradientUnits="userSpaceOnUse">
+                        <stop style="stop-color: var(--accent)"/>
+                        <stop offset="1" style="stop-color: var(--accent-dark)"/>
+                    </linearGradient>
+                    <linearGradient id="bow-gradient-3" x1="300" y1="60" x2="180" y2="60" gradientUnits="userSpaceOnUse">
+                        <stop style="stop-color: var(--accent)"/>
+                        <stop offset="1" style="stop-color: var(--accent-dark)"/>
+                    </linearGradient>
+                    <linearGradient id="bow-gradient-4" x1="20" y1="60" x2="140" y2="60" gradientUnits="userSpaceOnUse">
+                        <stop style="stop-color: var(--accent)"/>
+                        <stop offset="1" style="stop-color: var(--accent-dark)"/>
+                    </linearGradient>
+                </defs>
+            </svg>
+        </div>
+        <section class="container">
+            <div class="features">
+                <div class="feature">
+                    <p class="feature-title">Формируйте</p>
+                    <p class="feature-text">желания</p>
+                </div>
+                <div class="feature">
+                    <p class="feature-title">Минута</p>
+                    <p class="feature-text">на создание</p>
+                </div>
+                <div class="feature">
+                    <p class="feature-title">Делитесь</p>
+                    <p class="feature-text">одним касанием</p>
+                </div>
+            </div>
+        </section>
+    </main>
+    <div id="footer"></div>
+</body>
+</html>

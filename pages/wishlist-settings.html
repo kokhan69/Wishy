@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Wishy | Настройки вишлиста</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <script src="../scripts/include.js" defer></script>
+    <script src="../scripts/theme.js" defer></script>
+</head>
+
+<body>
+    <div id="pattern"></div>
+    <div id="header"></div>
+    <svg class="visually-hidden" aria-hidden="true">
+        <defs>
+            <linearGradient id="coauthor-avatar-gradient" x1="20" y1="10" x2="20" y2="30" gradientUnits="userSpaceOnUse">
+                <stop style="stop-color: var(--icon-gradient-top)"/>
+                <stop offset="1" style="stop-color: var(--text-muted)"/>
+            </linearGradient>
+        </defs>
+        <symbol id="icon-avatar" viewBox="10 10 20 20" fill="none">
+            <circle cx="20" cy="14.29" r="4.29" fill="url(#coauthor-avatar-gradient)"/>
+            <path d="M10 23.96V30H30V23.96S20 14.95 10 23.96Z" fill="url(#coauthor-avatar-gradient)"/>
+        </symbol>
+        <symbol id="icon-trash" viewBox="15 15 10 15">
+            <rect x="15" y="18" width="10" height="12"/>
+            <rect x="15" y="15" width="10" height="2"/>
+        </symbol>
+    </svg>
+    <main class="container">
+        <a href="wishlist.html" class="back-link" aria-label="Назад" onclick="if (history.length > 1) { history.back(); return false; }">
+            <svg width="26" height="16" viewBox="14 13.88 26 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M39.0417 21.8782L16.4143 21.8782"/>
+                <path d="M22.5854 28.0493L16.4143 21.8782L22.5854 15.7071"/>
+            </svg>
+        </a>
+        <div class="page-head">
+            <h1 class="page-name">Вишлист / настройки</h1>
+        </div>
+        <form class="settings-form" action="wishlist-settings.html" method="post">
+            <fieldset class="settings-group settings-group--privacy">
+                <legend class="visually-hidden">Кто видит вишлист</legend>
+                <div class="tab-bar">
+                    <label>
+                        <input type="radio" name="privacy" value="public" checked>
+                        <span>Публичный</span>
+                    </label>
+                    <label>
+                        <input type="radio" name="privacy" value="private">
+                        <span>Приватный</span>
+                    </label>
+                </div>
+                <p class="settings-hint">Публичный вишлист виден всем. Приватный виден только вам и друзьям, которых вы пригласили по ссылке.</p>
+                <a href="#" class="button settings-invite">
+                    Пригласить друзей по ссылке
+                    <svg width="13" height="13" viewBox="0 0 13 13" fill="none" aria-hidden="true">
+                        <path d="M0.353546 12.5L12.3535 0.5" stroke="currentColor"/>
+                        <path d="M5.80811 0.5H12.3536V7.04545" stroke="currentColor"/>
+                    </svg>
+                </a>
+            </fieldset>
+            <fieldset class="settings-group">
+                <legend class="settings-legend">Ссылка-приглашение</legend>
+                <div class="setting-row setting-row--static">
+                    <span class="setting-text">
+                        <span class="setting-title">Обновить ссылку</span>
+                        <span class="setting-hint">Старая ссылка перестанет работать, друзьям нужно отправить новую</span>
+                    </span>
+                    <button type="submit" class="button">Обновить</button>
+                </div>
+            </fieldset>
+            <fieldset class="settings-group">
+                <legend class="settings-legend">Гости</legend>
+                <label class="setting-row">
+                    <span class="setting-text">
+                        <span class="setting-title">Бронирование подарков</span>
+                        <span class="setting-hint">Гости могут отметить, что подарят этот подарок</span>
+                    </span>
+                    <span class="switch">
+                        <input type="checkbox" name="allow-reserve" checked>
+                        <span class="slider"></span>
+                    </span>
+                </label>
+                <label class="setting-row">
+                    <span class="setting-text">
+                        <span class="setting-title">Уведомлять о бронировании</span>
+                        <span class="setting-hint">Сообщение, когда кто-то бронирует подарок (доступно в мобильном приложении)</span>
+                    </span>
+                    <span class="switch">
+                        <input type="checkbox" name="notify-reserve" checked>
+                        <span class="slider"></span>
+                    </span>
+                </label>
+                <label class="setting-row">
+                    <span class="setting-text">
+                        <span class="setting-title">Режим сюрприза</span>
+                        <span class="setting-hint">Вы не увидите, какие подарки уже забронированы</span>
+                    </span>
+                    <span class="switch">
+                        <input type="checkbox" name="surprise-mode">
+                        <span class="slider"></span>
+                    </span>
+                </label>
+            </fieldset>
+            <fieldset class="settings-group">
+                <legend class="settings-legend">Событие</legend>
+                <label class="setting-row">
+                    <span class="setting-text">
+                        <span class="setting-title">Дата события</span>
+                    </span>
+                    <input type="date" class="setting-date" name="event-date">
+                </label>
+                <label class="setting-row">
+                    <span class="setting-text">
+                        <span class="setting-title">Обратный отсчёт</span>
+                        <span class="setting-hint">Гости увидят, сколько дней осталось до события</span>
+                    </span>
+                    <span class="switch">
+                        <input type="checkbox" name="countdown">
+                        <span class="slider"></span>
+                    </span>
+                </label>
+            </fieldset>
+            <fieldset class="settings-group">
+                <legend class="settings-legend">Соавторы</legend>
+                <div class="setting-row setting-row--static">
+                    <span class="setting-text">
+                        <label class="setting-title" for="coowner-uid">Добавить соавтора</label>
+                        <span class="setting-hint">Сможет добавлять и редактировать подарки</span>
+                    </span>
+                    <span class="setting-controls">
+                        <input type="text" class="setting-input" id="coowner-uid" name="coowner-uid" placeholder="UID друга"
+                            inputmode="numeric" pattern="[0-9]{8}" title="UID состоит из 8 цифр"
+                            autocomplete="off" spellcheck="false">
+                        <button type="submit" class="button">Добавить</button>
+                    </span>
+                </div>
+                <ul class="coowner-list">
+                    <li class="friend-row">
+                        <div class="friend-row-avatar" aria-hidden="true">
+                            <svg width="24" height="24"><use href="#icon-avatar"/></svg>
+                        </div>
+                        <div class="friend-row-text">
+                            <p class="friend-row-name">Имя</p>
+                            <p class="friend-row-description">UID: 22222222</p>
+                        </div>
+                        <button type="submit" class="action-btn" name="remove-coowner" value="22222222"
+                                aria-label="Убрать из соавторов">
+                            <svg width="10" height="15" fill="currentColor" aria-hidden="true"><use href="#icon-trash"/></svg>
+                        </button>
+                    </li>
+                </ul>
+            </fieldset>
+            <fieldset class="settings-group">
+                <legend class="settings-legend">Архив</legend>
+                <div class="setting-row setting-row--static">
+                    <span class="setting-text">
+                        <span class="setting-title">Архивировать вишлист</span>
+                        <span class="setting-hint">Он скроется от гостей, но сохранится, и его можно вернуть</span>
+                    </span>
+                    <button type="submit" class="button">Архивировать</button>
+                </div>
+            </fieldset>
+            <button type="submit" class="button settings-save">Сохранить</button>
+        </form>
+    </main>
+    <div id="footer"></div>
+</body>
+</html>

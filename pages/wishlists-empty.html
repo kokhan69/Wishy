@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Wishy | Вишлисты</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <script src="../scripts/include.js" defer></script>
+    <script src="../scripts/theme.js" defer></script>
+</head>
+
+<body>
+    <div id="pattern"></div>
+    <div id="header"></div>
+    <main class="container">
+        <a href="wishlists.html" class="back-link" aria-label="Назад" onclick="if (history.length > 1) { history.back(); return false; }">
+            <svg width="26" height="16" viewBox="14 13.88 26 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M39.0417 21.8782L16.4143 21.8782"/>
+                <path d="M22.5854 28.0493L16.4143 21.8782L22.5854 15.7071"/>
+            </svg>
+        </a>
+        <div class="page-head">
+            <h1 class="page-name">Вишлисты</h1>
+        </div>
+        <div class="empty-state">
+            <h2 class="empty-title">Здесь ничего нет</h2>
+            <a href="#" class="button">
+                Создать вишлист
+                <svg width="13" height="13" viewBox="0 0 13 13" fill="none" aria-hidden="true">
+                    <path d="M0.353546 12.5L12.3535 0.5" stroke="currentColor"/>
+                    <path d="M5.80811 0.5H12.3536V7.04545" stroke="currentColor"/>
+                </svg>
+            </a>
+        </div>
+    </main>
+    <div id="footer"></div>
+</body>
+</html>

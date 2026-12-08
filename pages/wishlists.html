@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Wishy | Вишлисты</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <script src="../scripts/include.js" defer></script>
+    <script src="../scripts/theme.js" defer></script>
+</head>
+
+<body>
+    <div id="pattern"></div>
+    <div id="header"></div>
+    <svg class="visually-hidden" aria-hidden="true">
+        <defs>
+            <linearGradient id="camera-gradient" x1="21" y1="5" x2="21" y2="27" gradientUnits="userSpaceOnUse">
+                <stop style="stop-color: var(--icon-gradient-top)"/>
+                <stop offset="1" style="stop-color: var(--text-muted)"/>
+            </linearGradient>
+        </defs>
+        <symbol id="icon-star" viewBox="0 0 20 20">
+            <path d="M10 1.5L12.5 6.9L18.4 7.6L14 11.6L15.2 17.4L10 14.5L4.8 17.4L6 11.6L1.6 7.6L7.5 6.9L10 1.5Z"/>
+        </symbol>
+        <symbol id="icon-camera" viewBox="0 0 42 32" fill="none">
+            <path d="M0 2C0 0.895431 0.895431 0 2 0H10C11.1046 0 12 0.895431 12 2V4H0V2Z" style="fill: var(--icon-gradient-top)"/>
+            <path d="M42 32H0V6H42V32ZM21 8C14.9249 8 10 12.9249 10 19C10 25.0751 14.9249 30 21 30C27.0751 30 32 25.0751 32 19C32 12.9249 27.0751 8 21 8ZM11 8C10.4477 8 10 8.44772 10 9C10 9.55228 10.4477 10 11 10C11.5523 10 12 9.55228 12 9C12 8.44772 11.5523 8 11 8Z" fill="url(#camera-gradient)"/>
+        </symbol>
+        <symbol id="icon-plus" viewBox="10 10 16 16">
+            <rect x="10" y="17" width="16" height="2"/>
+            <rect x="17" y="10" width="2" height="16"/>
+        </symbol>
+        <symbol id="icon-dots" viewBox="10 10 4 16">
+            <circle cx="12" cy="12" r="2"/>
+            <circle cx="12" cy="18" r="2"/>
+            <circle cx="12" cy="24" r="2"/>
+        </symbol>
+        <symbol id="icon-trash" viewBox="15 15 10 15">
+            <rect x="15" y="18" width="10" height="12"/>
+            <rect x="15" y="15" width="10" height="2"/>
+        </symbol>
+    </svg>
+    <main class="container">
+        <a href="profile.html" class="back-link" aria-label="Назад" onclick="if (history.length > 1) { history.back(); return false; }">
+            <svg width="26" height="16" viewBox="14 13.88 26 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M39.0417 21.8782L16.4143 21.8782"/>
+                <path d="M22.5854 28.0493L16.4143 21.8782L22.5854 15.7071"/>
+            </svg>
+        </a>
+        <div class="page-head">
+            <h1 class="page-name">Вишлисты</h1>
+            <button type="button" class="button" popovertarget="create-wishlist-modal">
+                <svg width="14" height="14" fill="currentColor" aria-hidden="true"><use href="#icon-plus"/></svg>
+                Создать вишлист
+            </button>
+        </div>
+        <ul class="wishlists-list">
+            <li>
+                <form class="wishlist-card" action="wishlists.html" method="post" enctype="multipart/form-data">
+                    <a href="wishlist.html" class="card-link" aria-label="Открыть вишлист"></a>
+                    <label class="favorite">
+                        <input type="checkbox" name="favorite" aria-label="В избранное" checked>
+                        <svg width="20" height="20" fill="currentColor" aria-hidden="true"><use href="#icon-star"/></svg>
+                    </label>
+                    <label class="wishlist-cover">
+                        <input type="file" name="cover" accept="image/*" aria-label="Загрузить фото вишлиста">
+                        <svg width="42" height="32" aria-hidden="true"><use href="#icon-camera"/></svg>
+                        <span class="cover-add" aria-hidden="true">
+                            <svg width="16" height="16" fill="currentColor"><use href="#icon-plus"/></svg>
+                        </span>
+                    </label>
+                    <input type="text" class="wishlist-title" name="title" placeholder="Название"
+                        maxlength="40" autocomplete="off" aria-label="Название вишлиста">
+                    <textarea class="wishlist-description" name="description" placeholder="Описание..."
+                            maxlength="200" aria-label="Описание вишлиста"></textarea>
+                    <div class="wishlist-actions">
+                        <button type="button" class="action-btn" popovertarget="wl-menu-1" style="anchor-name: --wl-btn-1;" aria-label="Действия">
+                            <svg width="4" height="16" fill="currentColor" aria-hidden="true"><use href="#icon-dots"/></svg>
+                        </button>
+                        <ul id="wl-menu-1" class="context-menu" popover style="position-anchor: --wl-btn-1;">
+                            <li><a href="wishlist-settings.html" class="context-item">Настройки</a></li>
+                            <li><button type="button" class="context-item" popovertarget="wl-menu-1" popovertargetaction="hide">Поделиться</button></li>
+                            <li><button type="button" class="context-item" popovertarget="wl-menu-1" popovertargetaction="hide">Архивировать</button></li>
+                        </ul>
+                        <button type="button" class="action-btn" aria-label="Удалить вишлист">
+                            <svg width="10" height="15" fill="currentColor" aria-hidden="true"><use href="#icon-trash"/></svg>
+                        </button>
+                    </div>
+                </form>
+            </li>
+            <li>
+                <form class="wishlist-card" action="wishlists.html" method="post" enctype="multipart/form-data">
+                    <a href="#" class="card-link" aria-label="Открыть вишлист"></a>
+                    <label class="favorite">
+                        <input type="checkbox" name="favorite" aria-label="В избранное" checked>
+                        <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                            <path d="M10 1.5L12.5 6.9L18.4 7.6L14 11.6L15.2 17.4L10 14.5L4.8 17.4L6 11.6L1.6 7.6L7.5 6.9L10 1.5Z"/>
+                        </svg>
+                    </label>
+                    <label class="wishlist-cover">
+                        <input type="file" name="cover" accept="image/*" aria-label="Загрузить фото вишлиста">
+                        <img src="../assets/img/profile/wishlist_avatar.jpg" alt="Обложка вишлиста">
+                        <span class="cover-add" aria-hidden="true">
+                            <svg width="16" height="16" fill="currentColor"><use href="#icon-plus"/></svg>
+                        </span>
+                    </label>
+                    <input type="text" class="wishlist-title" name="title" placeholder="Название"
+                        maxlength="40" autocomplete="off" aria-label="Название вишлиста">
+                    <textarea class="wishlist-description" name="description" placeholder="Описание..."
+                            maxlength="200" aria-label="Описание вишлиста"></textarea>
+                    <div class="wishlist-actions">
+                        <button type="button" class="action-btn" popovertarget="wl-menu-2" style="anchor-name: --wl-btn-2;" aria-label="Действия">
+                            <svg width="4" height="16" fill="currentColor" aria-hidden="true"><use href="#icon-dots"/></svg>
+                        </button>
+                        <ul id="wl-menu-2" class="context-menu" popover style="position-anchor: --wl-btn-2;">
+                            <li><a href="wishlist-settings.html" class="context-item">Настройки</a></li>
+                            <li><button type="button" class="context-item" popovertarget="wl-menu-2" popovertargetaction="hide">Поделиться</button></li>
+                            <li><button type="button" class="context-item" popovertarget="wl-menu-2" popovertargetaction="hide">Архивировать</button></li>
+                        </ul>
+                        <button type="button" class="action-btn" aria-label="Удалить вишлист">
+                            <svg width="10" height="15" viewBox="15 15 10 15" fill="currentColor" aria-hidden="true">
+                                <rect x="15" y="18" width="10" height="12"/>
+                                <rect x="15" y="15" width="10" height="2"/>
+                            </svg>
+                        </button>
+                    </div>
+                </form>
+            </li>
+            <li>
+                <form class="wishlist-card" action="wishlists.html" method="post" enctype="multipart/form-data">
+                    <a href="#" class="card-link" aria-label="Открыть вишлист"></a>
+                    <label class="favorite">
+                        <input type="checkbox" name="favorite" aria-label="В избранное" checked>
+                        <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                            <path d="M10 1.5L12.5 6.9L18.4 7.6L14 11.6L15.2 17.4L10 14.5L4.8 17.4L6 11.6L1.6 7.6L7.5 6.9L10 1.5Z"/>
+                        </svg>
+                    </label>
+                    <label class="wishlist-cover">
+                        <input type="file" name="cover" accept="image/*" aria-label="Загрузить фото вишлиста">
+                        <img src="../assets/img/profile/wishlist_avatar_1.jpg" alt="Обложка вишлиста">
+                        <span class="cover-add" aria-hidden="true">
+                            <svg width="16" height="16" fill="currentColor"><use href="#icon-plus"/></svg>
+                        </span>
+                    </label>
+                    <input type="text" class="wishlist-title" name="title" placeholder="Название"
+                        maxlength="40" autocomplete="off" aria-label="Название вишлиста">
+                    <textarea class="wishlist-description" name="description" placeholder="Описание..."
+                            maxlength="200" aria-label="Описание вишлиста"></textarea>
+                    <div class="wishlist-actions">
+                        <button type="button" class="action-btn" popovertarget="wl-menu-3" style="anchor-name: --wl-btn-3;" aria-label="Действия">
+                            <svg width="4" height="16" fill="currentColor" aria-hidden="true"><use href="#icon-dots"/></svg>
+                        </button>
+                        <ul id="wl-menu-3" class="context-menu" popover style="position-anchor: --wl-btn-3;">
+                            <li><a href="wishlist-settings.html" class="context-item">Настройки</a></li>
+                            <li><button type="button" class="context-item" popovertarget="wl-menu-3" popovertargetaction="hide">Поделиться</button></li>
+                            <li><button type="button" class="context-item" popovertarget="wl-menu-3" popovertargetaction="hide">Архивировать</button></li>
+                        </ul>
+                        <button type="button" class="action-btn" aria-label="Удалить вишлист">
+                            <svg width="10" height="15" viewBox="15 15 10 15" fill="currentColor" aria-hidden="true">
+                                <rect x="15" y="18" width="10" height="12"/>
+                                <rect x="15" y="15" width="10" height="2"/>
+                            </svg>
+                        </button>
+                    </div>
+                </form>
+            </li>
+            <li>
+                <form class="wishlist-card" action="wishlists.html" method="post" enctype="multipart/form-data">
+                    <a href="#" class="card-link" aria-label="Открыть вишлист"></a>
+                    <label class="favorite">
+                        <input type="checkbox" name="favorite" aria-label="В избранное" checked>
+                        <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                            <path d="M10 1.5L12.5 6.9L18.4 7.6L14 11.6L15.2 17.4L10 14.5L4.8 17.4L6 11.6L1.6 7.6L7.5 6.9L10 1.5Z"/>
+                        </svg>
+                    </label>
+                    <label class="wishlist-cover">
+                        <input type="file" name="cover" accept="image/*" aria-label="Загрузить фото вишлиста">
+                        <img src="../assets/img/profile/wishlist_avatar_3.jpg" alt="Обложка вишлиста">
+                        <span class="cover-add" aria-hidden="true">
+                            <svg width="16" height="16" fill="currentColor"><use href="#icon-plus"/></svg>
+                        </span>
+                    </label>
+                    <input type="text" class="wishlist-title" name="title" placeholder="Название"
+                        maxlength="40" autocomplete="off" aria-label="Название вишлиста">
+                    <textarea class="wishlist-description" name="description" placeholder="Описание..."
+                            maxlength="200" aria-label="Описание вишлиста"></textarea>
+                    <div class="wishlist-actions">
+                        <button type="button" class="action-btn" popovertarget="wl-menu-4" style="anchor-name: --wl-btn-4;" aria-label="Действия">
+                            <svg width="4" height="16" fill="currentColor" aria-hidden="true"><use href="#icon-dots"/></svg>
+                        </button>
+                        <ul id="wl-menu-4" class="context-menu" popover style="position-anchor: --wl-btn-4;">
+                            <li><a href="wishlist-settings.html" class="context-item">Настройки</a></li>
+                            <li><button type="button" class="context-item" popovertarget="wl-menu-4" popovertargetaction="hide">Поделиться</button></li>
+                            <li><button type="button" class="context-item" popovertarget="wl-menu-4" popovertargetaction="hide">Архивировать</button></li>
+                        </ul>
+                        <button type="button" class="action-btn" aria-label="Удалить вишлист">
+                            <svg width="10" height="15" viewBox="15 15 10 15" fill="currentColor" aria-hidden="true">
+                                <rect x="15" y="18" width="10" height="12"/>
+                                <rect x="15" y="15" width="10" height="2"/>
+                            </svg>
+                        </button>
+                    </div>
+                </form>
+            </li>
+        </ul>
+        <dialog id="create-wishlist-modal" class="modal" popover>
+            <form class="modal-form" action="wishlist.html" method="post" enctype="multipart/form-data">
+                <div class="modal-head">
+                    <h2 class="modal-title">Новый вишлист</h2>
+                    <button type="button" class="action-btn" popovertarget="create-wishlist-modal" popovertargetaction="hide" aria-label="Закрыть окно">
+                        <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                            <path d="M1 1L11 11M11 1L1 11"/>
+                        </svg>
+                    </button>
+                </div>
+                <div class="modal-main">
+                    <label class="wishlist-cover">
+                        <input type="file" name="cover" accept="image/*" aria-label="Загрузить обложку вишлиста">
+                        <svg width="42" height="32" aria-hidden="true"><use href="#icon-camera"/></svg>
+                        <span class="cover-add" aria-hidden="true">
+                            <svg width="16" height="16" fill="currentColor"><use href="#icon-plus"/></svg>
+                        </span>
+                    </label>
+                    <div class="modal-fields">
+                        <div class="input-field">
+                            <label for="new-wl-title">Название</label>
+                            <input type="text" id="new-wl-title" name="title" placeholder="Например: День рождения" maxlength="40" required>
+                        </div>
+                        <div class="input-field">
+                            <label for="new-wl-date">Дата события</label>
+                            <input type="date" id="new-wl-date" name="event_date" class="setting-date">
+                        </div>
+                    </div>
+                </div>
+                <textarea class="wishlist-description" name="description" placeholder="Описание вишлиста..." maxlength="200" aria-label="Описание вишлиста"></textarea>
+                <fieldset class="theme-picker">
+                    <legend>Тема вишлиста</legend>
+                    <div class="theme-options">
+                        <label class="theme-option theme-pink">
+                            <input type="radio" name="wishlist-theme" value="pink" aria-label="Розовая тема" checked>
+                            <span class="theme-swatch"></span>
+                        </label>
+                        <label class="theme-option theme-gold">
+                            <input type="radio" name="wishlist-theme" value="gold" aria-label="Золотая тема">
+                            <span class="theme-swatch"></span>
+                        </label>
+                        <label class="theme-option theme-green">
+                            <input type="radio" name="wishlist-theme" value="green" aria-label="Зелёная тема">
+                            <span class="theme-swatch"></span>
+                        </label>
+                        <label class="theme-option theme-blue">
+                            <input type="radio" name="wishlist-theme" value="blue" aria-label="Голубая тема">
+                            <span class="theme-swatch"></span>
+                        </label>
+                        <label class="theme-option theme-dark">
+                            <input type="radio" name="wishlist-theme" value="dark" aria-label="Тёмная тема">
+                            <span class="theme-swatch">
+                                <svg width="24" height="17" viewBox="0 0 24 17" fill="none" aria-hidden="true">
+                                    <path d="M9.3335 5V3.66667C9.3335 2.19391 10.5274 1 12.0002 1C13.4729 1 14.6668 2.19391 14.6668 3.66667V4.11111C14.6668 5.09036 14.2058 6.01245 13.4224 6.6L12.0002 7.66667V11.6667" stroke="#E6E6E6" stroke-width="2"/>
+                                    <path d="M0 14.3333L12 9L24 14.3333V17H0V14.3333Z" fill="url(#hanger-gradient)"/>
+                                    <defs>
+                                        <linearGradient id="hanger-gradient" x1="12" y1="9" x2="12" y2="17" gradientUnits="userSpaceOnUse">
+                                            <stop stop-color="#E6E6E6"/>
+                                            <stop offset="1" stop-color="#9D9D9D"/>
+                                        </linearGradient>
+                                    </defs>
+                                </svg>
+                            </span>
+                        </label>
+                    </div>
+                </fieldset>
+                <fieldset class="modal-privacy">
+                    <legend class="visually-hidden">Кто видит вишлист</legend>
+                    <div class="tab-bar">
+                        <label>
+                            <input type="radio" name="privacy" value="public" checked>
+                            <span>Публичный</span>
+                        </label>
+                        <label>
+                            <input type="radio" name="privacy" value="private">
+                            <span>Приватный</span>
+                        </label>
+                    </div>
+                </fieldset>
+                <label class="setting-row modal-switch">
+                    <span class="setting-text">
+                        <span class="setting-title">Режим сюрприза</span>
+                        <span class="setting-hint">Скрывать от вас, кто забронировал подарки</span>
+                    </span>
+                    <span class="switch">
+                        <input type="checkbox" name="surprise" checked>
+                        <span class="slider"></span>
+                    </span>
+                </label>
+                <button type="submit" class="button modal-submit">Создать вишлист</button>
+            </form>
+        </dialog>
+    </main>
+    <div id="footer"></div>
+</body>
+</html>

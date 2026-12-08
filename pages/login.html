@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Wishy | Вход</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <script src="../scripts/include.js" defer></script>
+    <script src="../scripts/theme.js" defer></script>
+</head>
+
+<body>
+    <div id="pattern"></div>
+    <div id="header"></div>
+    <main class="auth container">
+        <h1 class="page-name">Wishy</h1>
+        <form class="auth-form" action="login.html" method="post">
+            <div class="input-field">
+                <label for="email">E-mail</label>
+                <input type="email" id="email" name="email" placeholder="your_email_address@mail.ru" autocomplete="email" required>
+            </div>
+            <div class="input-field">
+                <label for="pass">Пароль (минимум 8 символов)</label>
+                <input type="password" id="pass" name="password" autocomplete="current-password" required>
+                <a href="#" class="forgot-link"><small>Забыли пароль?</small></a>
+            </div>
+            <button type="submit" class="button">Продолжить</button>
+        </form>
+        <div class="divider">
+            <span>или</span>
+        </div>
+        <ul class="social-links">
+            <li>
+                <a href="#" aria-label="Продолжить через VK">
+                    <svg width="42" height="26" viewBox="0 0 42 26" fill="currentColor" aria-hidden="true">
+                        <path d="M22.8756 26C8.52579 26 0.341037 16.2402 0 0H7.18801C7.42411 11.9199 12.7232 16.969 16.9205 18.01V0H23.6891V10.2803C27.834 9.83784 32.1882 5.15315 33.6573 0H40.4257C39.2977 6.35035 34.5756 11.035 31.2177 12.961C34.5756 14.5225 39.9538 18.6086 42 26H34.5494C32.9491 21.0551 28.962 17.2292 23.6891 16.7087V26H22.8756Z"/>
+                    </svg>
+                </a>
+            </li>
+            <li>
+                <a href="#" aria-label="Продолжить через Google">
+                    <svg width="32" height="32" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true">
+                        <path d="M31.9999 16.3636C31.9999 15.2291 31.896 14.1382 31.7031 13.0909H16.3264V19.2873H25.1131C24.7272 21.28 23.5695 22.9673 21.8329 24.1018V28.1309H27.1316C30.2188 25.3382 31.9999 21.2364 31.9999 16.3636Z"/>
+                        <path d="M16.3264 32C20.7345 32 24.4303 30.5745 27.1316 28.1309L21.8329 24.1018C20.3783 25.0618 18.523 25.6436 16.3264 25.6436C12.0815 25.6436 8.47479 22.8363 7.18351 19.0545H1.75122V23.1854C4.43768 28.4072 9.94418 32 16.3264 32Z"/>
+                        <path d="M7.18368 19.04C6.85715 18.08 6.6642 17.0618 6.6642 16C6.6642 14.9382 6.85715 13.92 7.18368 12.96V8.8291H1.75139C0.638219 10.9818 0 13.4109 0 16C0 18.5891 0.638219 21.0182 1.75139 23.1709L5.98145 19.9418L7.18368 19.04Z"/>
+                        <path d="M16.3264 6.37092C18.7308 6.37092 20.8681 7.18547 22.575 8.75638L27.2503 4.17455C24.4154 1.58546 20.7345 0 16.3264 0C9.94418 0 4.43768 3.59273 1.75122 8.82911L7.18351 12.96C8.47479 9.1782 12.0815 6.37092 16.3264 6.37092Z"/>
+                    </svg>
+                </a>
+            </li>
+        </ul>
+    </main>
+    <div id="footer"></div>
+</body>
+</html>
